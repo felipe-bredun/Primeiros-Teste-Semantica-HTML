@@ -1,4 +1,4 @@
-<!-- FlexBox é uma maneira meis elegante que a Position de posicionar elementos na tela! -->
+<!-- FlexBox é uma maneira meis elegante que a "Position" de posicionar elementos na tela! -->
 
 1<!DOCTYPE html>
 <html lang="pt-br">
@@ -7,10 +7,14 @@
     <title>Flex Box</title>
     <style>
 
+        /* Eu coloco a propriedade DISPLAY com o valor FLEX no CONTAINER, no pai dos elementos, e ele vai ajustar os filhos. Ou seja, ele vai alinhar/distribuir os elementos filhos.
+        Se o conteriner é flex, os filhos que o conteiner tiver se tornam FLEX ITEMS. Tem que ser filho direto, se você tem uma div dentro de outra div ela não vira um flex item!
+        Os únicos elementos que são afetados pelo FLEX-CONTAINER são filhos diretos, se tem mais um container dentro, não é considerado um FLEX ITEM */
+
         .flexbox {
             height: 250px;
             border: 3px solid red;
-            display: flex;
+            display: flex; /* Tudo abaixo tem a ver com o display FLEX */
             margin-bottom: 16px;
         }
 
@@ -105,16 +109,59 @@
             flex-basis: 100px; /* Será nossa largura, o nosso width. Mas quando muda o FLEX-DIRECTION e colocamos COLUMS, o WIDTH qie significaria que estavamos aumentando a largunra, passa a representar a altura! Ja se mantivessemos ROW ou REVERSE-ROW o atributo flex-basis faz seu papel de aumentar a largura. */
         }
 
-        /* PARTE SOBRE flex-grow e flex-shrink */
+        /* PARTE SOBRE flex-grow e flex-shrink nos containers 9 */
 
         .flex-container8 {
             justify-content: center;
             align-items: center;
+            gap: 15px;
+            /* Quando trabalhamos com o flexbox, a propriedade GAP é melhor para usar para dar espaçamento externo do que o MARGIN. Para afastar os elementos uns dos outros basicamente. */
         }
 
         .flex-container8 div {
-            flex-basis: 50px;
+            flex-basis: 100px;
             background-color: orange;
+            margin: 0;
+        }
+
+        .flex-container8 .div2 {
+            flex-grow: 1; /* 1/3 */
+            /* Os elementos que possuem a propriedade flex-grow irão receber o espaço que excede (Que sobra). Para ocupar o espaço livre que sobrou dentro do contêiner pai. */
+        }
+
+        .flex-container8 .div4 {
+            flex-grow: 2; /* 2/3 */
+            /* Valor padrão do flex-grow é o Zero. */
+        }
+
+        /* PARTE SOBRE flex-shrink */
+
+        .flex-container9 {
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .flex-container9 div {
+            flex-basis: 150px;
+            background-color: blue;
+            margin: 0;
+            color: yellow;
+        }
+
+        /* Diferente do flex-grow, o FLEX-SHRINK vai distribuei o espaço necessário que precisa ser diminuido para que caiba no meu contêiner */
+
+        .flex-container9 .div1 {
+            flex-shrink: 1; /* 2/5 */
+            /* O valor padrão do flex-shrink é 1 */
+            flex-grow: 0;
+        }
+
+        .flex-container9 .div3 {
+            flex-shrink: 3; /* 3/5 */
+            /* Posso escrever tudo me uma linha utilizando a propriedade FLEX. Esse cara é um atalho por exemplo para: */
+            flex: 1 3 200px;
+         /* flex: GROW SHRINK BASIS */
         }
     </style>
 </head>
@@ -172,9 +219,18 @@
         <div class="div4">4</div>
     </div>
 
-    <!-- PARTE SOBRE flex-grow e flex-shrink -->
+    <!-- PARTE SOBRE flex-grow-->
 
     <div class="flexbox flex-container8">
+        <div class="div1">1</div>
+        <div class="div2">2</div>
+        <div class="div3">3</div>
+        <div class="div4">4</div>
+    </div>
+
+    <!-- PARTE DO flex-shrink -->
+
+    <div class="flexbox flex-container9">
         <div class="div1">1</div>
         <div class="div2">2</div>
         <div class="div3">3</div>
