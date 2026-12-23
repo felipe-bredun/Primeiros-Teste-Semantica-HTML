@@ -8,13 +8,14 @@
     <style>
 
         /* Eu coloco a propriedade DISPLAY com o valor FLEX no CONTAINER, no pai dos elementos, e ele vai ajustar os filhos. Ou seja, ele vai alinhar/distribuir os elementos filhos.
-        Se o conteriner é flex, os filhos que o conteiner tiver se tornam FLEX ITEMS. Tem que ser filho direto, se você tem uma div dentro de outra div ela não vira um flex item!
-        Os únicos elementos que são afetados pelo FLEX-CONTAINER são filhos diretos, se tem mais um container dentro, não é considerado um FLEX ITEM */
+        Se o conteriner é flex, os filhos que o conteiner tiver se tornam FLEX ITEMS. Tem que ser filho direto, se você tem uma div dentro de outra div ela não vira um flex item! */
 
+        /* Aqui falamos dobre DISPLAY: FLEX */
+        
         .flexbox {
             height: 250px;
             border: 3px solid red;
-            display: flex; /* Tudo abaixo tem a ver com o display FLEX */
+            display: flex; /* Tudo abaixo tem a ver com o display FLEX. Quando eu aplico o DISPLAY FLEX no meu contêiner, quem vai ser afetados são as DIV's dentro do contêiner!!!!! Se apagamos do DISPLAY: FLEX o comportamento das DIV's são normais, um elemento em baixo do outro em blocos. Com o DISPLAY: FLEX os elementos filhos vão esticar na vertical e vão ser distribuidos em uma única linha */
             margin-bottom: 16px;
         }
 
@@ -24,13 +25,37 @@
             margin: 15px;
         }
 
+        /* Aqui falamos sobre FLEX-WRAP e FLEX-DIRECTION */
+
         .flex-container1 {
-            /* flex-wrap: wrap;
-            flex-direction: row; */
-            flex-flow: row wrap; /*  Atalho */
+            /*A largura dos FLEX ITEMS por exemplo só vão fazer diferença quando couberem dentro do contêiner. Se eles não cabem o conteiner vai segurar os filhos na largura máxima*/
+            
+            /* Mas por padrão o DISPLAY: FLEX tem uma propriedade por padrão, que diz se eu quero que os FLEX ITEMS quebrem a linha ou não.
+            O valor padrão é: flex-wrap: nowrap;
+            Com o valor WRAP ele quebra a linha */
+            /* flex-wrap: wrap;  */
+
+            /* Ja o FLEX-DIRECTION é a direção onde vai estar os FLEX ITEMS. Porque o DISPLAY FLEX deixa os FLEX ITEMS todos em uma única linha ou em uma única coluna: Temos ROW, COLUMN, REVERSE-ROW e REVERSE-COLUMN */
+            /* flex-direction: row; */
+            
+            
+            flex-flow: row wrap; /*  Atalho Para as duas propriedades: FLEX DIRECTION e FLEX WRAP */
         }
 
+        /* Parte que fala sobre JUSTIFY-CONTENT */
+
         .flex-container2 {
+            /* O valor padrão do JUSTIFY-CONTENT é FLEX-START. E distribue os FLEX ITEMS na vertical. */ 
+            
+            /* Principais valores:
+
+            - flex-start (padrão): Agrupa os itens no início do container.
+            - flex-end: Agrupa os itens no final do container.
+            - center: Centraliza os itens no meio do container.
+            - space-between: Distribui os itens de ponta a ponta. O primeiro fica colado no início, o último no final, e o espaço restante é dividido igualmente apenas entre eles.
+            - space-around: Distribui espaço igual ao redor de cada item. (Nota: o espaço entre dois itens vizinhos será o dobro do espaço nas bordas externas).
+            - space-evenly: Distribui os itens deixando exatamente a mesma medida de espaço entre eles e também entre os itens e as bordas do container. */
+
             justify-content: space-around;
         }
 
@@ -39,9 +64,21 @@
             margin: 0;
         }
 
+        /* Parte que fala sobre ALIGN-ITEMS */
+
         .flex-container3 {
             justify-content: space-around;
             align-items: center;
+            
+            /* Principais Valores:
+
+            - `stretch` (Padrão): Estica os itens para ocuparem toda a altura (ou largura) disponível do contêiner, caso não tenham tamanho fixo.
+            - `flex-start` / `start`: Alinha os itens no início do eixo transversal (topo, no eixo vertical padrão). (Eixo transversal é uma direção dinâmica que muda conforme o fluxo dos itens no Flexbox).
+            - `flex-end` / `end`: Alinha os itens no final do eixo transversal (base/fundo, no eixo vertical padrão).
+            - `center`: Centraliza os itens exatamente no meio do eixo transversal.
+            - `baseline`: Alinha os itens de acordo com a linha de base do texto interno de cada um (útil quando os elementos têm fontes de tamanhos diferentes). */
+            
+            /* Por enquanto o JUSTIFY-CONTENT é horizontal e o ALIGN-ITEMS é VERTICAL, mas isso pode mudar e a gente ja vai entender */
         }
 
         .flex-container3 div {
@@ -59,11 +96,47 @@
             margin: 0;
         }
 
+        /* Parte do ALIGN-CONTENT */
+
         .flex-container5 {
             justify-content: center;
-            align-items: flex-end;
-            align-content: space-around;
+            /* align-items: flex-end; */
+            align-content: stretch;
+            /* O ALIGN-CONTENT serve para alinhar quando eu tenho mais de uma linha. o ALIHN-ITMS vai entrar em ação quando eu tenho apenas uma linha.
+            
+            align-items (Alinha os ITENS dentro da linha)
+                - Funciona com 1 LINHA ou VÁRIAS LINHAS.
+                - Controla cada item individualmente dentro da sua própria linha.
+
+            align-content (Alinha as LINHAS no container)
+                - SÓ funciona quando há MAIS DE UMA LINHA (precisa do wrap).
+                - Distribui o espaço vazio entre o bloco de linhas no container.
+            */
+
+            /*
+
+            Resumo valores: align-content
+            
+            • stretch (Padrão): Estica as linhas para ocuparem todo o espaço disponível no container.
+            • flex-start: Agrupa todas as linhas no início do eixo transversal.
+            • flex-end: Agrupa todas as linhas no final do eixo transversal.
+            • center: Centraliza todas as linhas juntas no meio do container.
+            • space-between: Cola a primeira linha no início, a última no fim e divide o espaço restante igualmente entre elas.
+            • space-around: Adiciona espaçamento igual antes e depois de cada linha (o espaço entre as linhas fica o dobro do espaço nas bordas).
+            • space-evenly: Distribui o espaço de forma exatamente igual entre as linhas e também nas bordas do container.
+            • start / end: Funcionam como flex-start e flex-end, mas respeitam a direção lógica da escrita (mais comuns no CSS Grid).
+            • baseline (first baseline / last baseline): Alinha as linhas com base na linha de base do texto.
+
+            */
+
+            /* REGRA DE OURO:
+                - Tem 1 linha só? -> Use align-items.
+                - Tem várias linhas (wrap)? -> align-content move as linhas; align-items alinha os itens dentro delas.
+            */
+            
             flex-wrap: wrap;
+            /* O que vai determinar se é pra implementar o ALIGN-ITEMS ou o ALIGN-CONTENT é o FLEX-WRAP */
+
             /* justify-content alinha ou distribue os elementos na horizontal */
             /* align-items trabalha com os elementos na vertical */
             /* align-content também distribue elementos na vertical */
@@ -75,7 +148,9 @@
 
         /* O justify-content, align-content e o align-items eles vão ter comportamentos diferentes a depender do flex-direction */
 
-        /* PARTE DO MAIN-AXIS e CROSS-AXIS */
+        
+        /* Parte do MAIN-AXIS e CROSS-AXIS */
+
         /* Dependendo do flex-direction os eixos MAIN e CROSS podem inverter. Porque temos o valor padrão original do flex-direction que é ROW onde o eixo x (main - horizontal) vai para direita e o eixo y (cross - vertical) vai para button (BAIXO). Mas temos o COLUMN, ROW-REVERSE e COLUMN-REVERSE que invertem esses eixos como mostra a imagem FLEXBOX-AXES.PNG dentro dessa pasta FlexBox. */
         .flex-container6 {
             justify-content: flex-end;
@@ -163,9 +238,46 @@
             flex: 1 3 200px;
          /* flex: GROW SHRINK BASIS */
         }
+
+        /* Parte que fala do ORDER e SELF-ALIGN */
+
+        .flex-container10 {
+            flex-direction: row;
+        }
+
+        .flex-container10 div {
+            background-color: green;
+            font-size: 36px;
+            color: white;
+        }
+
+        /* O ALIGN-SELF serve para alinhar um único item específico no eixo transversal */
+
+        /* align-self: auto;        /* Padrão: segue o align-items definido no container pai 
+           align-self: flex-start;   Joga o item para o início do eixo transversal (topo, em linha) 
+           align-self: flex-end;     Joga o item para o final do eixo transversal (base, em linha) 
+           align-self: center;       Centraliza apenas este item no eixo transversal 
+           align-self: stretch;      Estica o item para ocupar todo o espaço transversal (se não tiver altura/largura fixa) 
+           align-self: baseline;     Alinha o item pela linha de base do texto  */
+
+        .flex-container10 .div2 {
+            /* O valor padrão do order é o zero */
+            /* Aqui é pra mudar a ordem dos FLEX ITEMS */
+            order: 2;
+            align-self: flex-end;
+        }
+
+        .flex-container10 .div1 {
+            /* Tem como por valores positivos e negativos. como os FLEX ITEMS tem o valor padrão zero, quando utilizamos valores negativos para o ORDER o FLEX ITTEM que recebeu esse valor passa a frente dos outros, e se receber um valor positivo ele vai para atás dos outros que Deus zo livre kkk */
+            order: 1;
+            align-self: center;
+        }
     </style>
 </head>
 <body>
+
+    <!-- Aqui falamos dobre DISPLAY: FLEX -->
+    <!-- Aqui falamos sobre FLEX-WRAP e FLEX-DIRECTION */ -->
     
     <div class="flexbox flex-container1">
         <div class="div1">1</div>
@@ -174,12 +286,16 @@
         <div class="div4">4</div>
     </div>
 
+    <!-- Parte que fala sobre JUSTIFY-CONTENT -->
+
     <div class="flexbox flex-container2">
         <div class="div1">1</div>
         <div class="div2">2</div>
         <div class="div3">3</div>
         <div class="div4">4</div>
     </div>
+
+    <!-- Parte que fala sobre ALIGN-ITEMS -->
 
     <div class="flexbox flex-container3">
         <div class="div1">1</div>
@@ -195,12 +311,16 @@
         <div class="div4">4</div>
     </div>
 
+    <!-- Parte do ALIGN-CONTENT -->
+
     <div class="flexbox flex-container5">
         <div class="div1">1</div>
         <div class="div2">2</div>
         <div class="div3">3</div>
         <div class="div4">4</div>
     </div>
+
+    <!-- Parte do MAIN-AXIS e CROSS-AXIS -->
 
     <div class="flexbox flex-container6">
         <div class="div1">1</div>
@@ -231,6 +351,15 @@
     <!-- PARTE DO flex-shrink -->
 
     <div class="flexbox flex-container9">
+        <div class="div1">1</div>
+        <div class="div2">2</div>
+        <div class="div3">3</div>
+        <div class="div4">4</div>
+    </div>
+
+    <!-- Parte que fala do ORDER e SELF-ALIGN -->
+
+    <div class="flexbox flex-container10">
         <div class="div1">1</div>
         <div class="div2">2</div>
         <div class="div3">3</div>
