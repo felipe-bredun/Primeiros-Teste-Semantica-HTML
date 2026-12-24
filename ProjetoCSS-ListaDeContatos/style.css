@@ -14,7 +14,7 @@ h1 {
 .rolagem {
     background-color: white;
     width: 50%;
-    height: 300px;
+    height: 250px;
     margin: auto;
     overflow: auto;
 }
@@ -22,35 +22,56 @@ h1 {
 .rolagem .contato {
     display: flex;
     font-size: 10px;
-    border-bottom: 2px solid rgb(179, 173, 174);
+    padding: 10px;
 }
 
 .rolagem .dados {
     flex-direction: column;
+    /* Aqui eu tive que pedir ajuda da IA pois não estava me lembrando como colocar o nime e o email um em baixo do outro. Era só mudar o FLEX-DIRECTION para COLUMN, ja que o valor dela original é ROW */
 }
 
-.rolagem .contato div {
-    height: 70px;
+/* .rolagem .contato div {
+    height: 60px;
     width: auto;
-}
+    Aqui apaguei pois não mudaria nada!
+} */
 
 .rolagem div h2 {
     font-size: 12px;
-    width: 80px;
+    /* width: 100px; */
     margin: 10px;
-    background-color: aqua;
 }
 
 .rolagem div p {
     font-size: 7px;
-    background-color: rgb(223, 123, 226);
-    width: 80px;
-    margin: 10px;
+    width: 100px;
+    margin: 11px;
     align-content: center;
     justify-content: flex-end;
+    margin-top: -8px;
+}
+
+.apagar-editar {
+    display: flex;
+    margin-left: auto; /* Aqui pedi ajuda pra IA também porque não esva conseguindo deixar o lápis e a lixeira no final do meu elemento. */
+    align-items: center;
 }
 
 img {
+    display: flex;
+    align-items: center;
     height: 60px;
     border-radius: 50%;
+}
+
+.rolagem .contato:hover {
+    background-color: rgba(0, 0, 0, .12);
+}
+
+.contato .apagar-editar {
+    visibility: hidden;
+}
+
+.contato:hover .apagar-editar {
+    visibility: visible;
 }
