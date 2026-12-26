@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="estilo.css">
+
+</head>
+
+<!-- Aqui o professor vai aplicar um DISPLAY com o valor FELX no BODY porque o H1 e as DIV's são filhos diretos do BODY. E nós queremos esses elementos centralizados, então faz sentido. -->
+<body>
+    <h1 class="main-title">Lista de contatos</h1>
+
+    <div class="list-wrapper">
+        <ul class="list">
+
+            <!-- Aqui o professor ensina uma convenção de escrita de CSS para melhorar a qualidade do código, facilitar a manutenção e reduzir muito o risco de colisões de estilo. Por exemplo, se você estiliza um <h2> usando um seletor genérico ou de contêiner (como .caixa h2 { font-size: 50px; color: blue; }), qualquer novo <h2> criado ali dentro pode acabar recebendo essas regras sem você querer — o que atrapalha projetos maiores. A metodologia BEM (Block, Element, Modifier) ajuda a evitar esse problema na prática por meio de nomes bem específicos, usando dois underlines (__) para indicar um Elemento dentro de um Bloco (ex.: .card__titulo) e dois hífens (--) para indicar um Modificador de visual ou estado (ex.: .card__titulo--destaque). Isso não cria um bloqueio técnico no navegador como CSS Modules, @scope ou Shadow DOM, mas torna os seletores previsíveis e diminui drasticamente colisões acidentais. E teremos agora na prática como utiliza-lo. -->
+
+
+            <!-- Aqui minha LI é um bloco, que é a parte "BLOCK" da metodologia BEM. Os caras dentro da LI que são as DIV's, são os elementos, no caso o "ELEMENT" da metodologia BEM. -->
+            <!-- O professor usa o nome do BLOCO para dar o nome aos ELEMENTOS, ou seja mantémm o padrão "list-item" e adiciona "__" para indicar os elementos. -->
+            <li class="list-item">
+                <div class="list-item__imagem">
+                    <img src="imagens/1.jpg" alt="Brennan George">
+                </div>
+
+                <div class="list-item__content">
+                    <p class="list-item__name">
+                        Brennan George
+                    </p>
+                    <p class="list-item__email">brennan.george@example.com</p>                   
+                </div>
+
+                <div class="list-item__action">
+                    <a href="#"><img src="imagens/delete.png" alt="Delete"></a>
+                    <a href="#"><img src="imagens/edit.png" alt="Edit"></a>
+                </div>
+            </li>
+
+            <li class="list-item">
+                <div class="list-item__imagem">
+                    <img src="imagens/1.jpg" alt="Brennan George">
+                </div>
+
+                <div class="list-item__content">
+                    <p class="list-item__name">
+                        Brennan George
+                    </p>
+                    <p class="list-item__email">brennan.george@example.com</p>                   
+                </div>
+
+                <div class="list-item__action">
+                    <a href="#"><img src="imagens/delete.png" alt="Delete"></a>
+                    <a href="#"><img src="imagens/edit.png" alt="Edit"></a>
+                </div>
+            </li>
+
+            <li class="list-item">
+                <div class="list-item__imagem">
+                    <img src="imagens/1.jpg" alt="Brennan George">
+                </div>
+
+                <div class="list-item__content">
+                    <p class="list-item__name">
+                        Brennan George
+                    </p>
+                    <p class="list-item__email">brennan.george@example.com</p>                   
+                </div>
+
+                <div class="list-item__action">
+                    <a href="#"><img src="imagens/delete.png" alt="Delete"></a>
+                    <a href="#"><img src="imagens/edit.png" alt="Edit"></a>
+                </div>
+            </li>
+
+            <li class="list-item">
+                <div class="list-item__imagem">
+                    <img src="imagens/1.jpg" alt="Brennan George">
+                </div>
+
+                <div class="list-item__content">
+                    <p class="list-item__name">
+                        Brennan George
+                    </p>
+                    <p class="list-item__email">brennan.george@example.com</p>                   
+                </div>
+
+                <div class="list-item__action">
+                    <a href="#"><img src="imagens/delete.png" alt="Delete"></a>
+                    <a href="#"><img src="imagens/edit.png" alt="Edit"></a>
+                </div>
+            </li>
+
+            <li class="list-item">
+                <div class="list-item__imagem">
+                    <img src="imagens/1.jpg" alt="Brennan George">
+                </div>
+
+                <div class="list-item__content">
+                    <p class="list-item__name">
+                        Brennan George
+                    </p>
+                    <p class="list-item__email">brennan.george@example.com</p>                   
+                </div>
+
+                <div class="list-item__action">
+                    <a href="#"><img src="imagens/delete.png" alt="Delete"></a>
+                    <a href="#"><img src="imagens/edit.png" alt="Edit"></a>
+                </div>
+            </li>
+
+            <li class="list-item">
+                <div class="list-item__imagem">
+                    <img src="imagens/1.jpg" alt="Brennan George">
+                </div>
+
+                <div class="list-item__content">
+                    <p class="list-item__name">
+                        Brennan George
+                    </p>
+                    <p class="list-item__email">brennan.george@example.com</p>                   
+                </div>
+
+                <div class="list-item__action">
+                    <a href="#"><img src="imagens/delete.png" alt="Delete"></a>
+                    <a href="#"><img src="imagens/edit.png" alt="Edit"></a>
+                </div>
+            </li>
+        </ul>
+    </div>
+
+</body>
+
+</html>
