@@ -63,3 +63,20 @@ body {
     margin: 5px 0 0;
     color: #aaa;
 }
+
+.list-item:hover {
+    background-color: #e8e8e8;
+}
+
+.list-item__action {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    opacity: 0; 
+}
+
+.list-item:hover .list-item__action {
+    opacity: .3; /* Opacidade tem o valor DEFAULT 1, que é sem nada de transparência. Sendo do 0 valor que deixa a imagem 100% transparente. Então pra deixar essa imagem mais clarinha o professor usor uma opacidade de 0.3 */
+
+    /* Ele usou opacidade apenas para o elemento aparecer na tela, para não criar espaço. Isso no futuro se tivesse um nome muito grande poderia gerar quebra de linha! */
+}
